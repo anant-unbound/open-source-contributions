@@ -14,8 +14,8 @@ A curated, factual log of my external open-source contributions—pull requests,
 | Category | Count | Repositories |
 | --- | ---: | --- |
 | **Merged Pull Requests** | **4** | `octokit/octokit.js` (1, released in `v5.0.6`), `readest/readest` (3) |
-| **Open Pull Requests (Under Review)** | **3** | `typeorm/typeorm` (1), `taskforcesh/bullmq` (1), `langfuse/langfuse` (1) |
-| **Bug Reports & Performance Diagnostics** | **4** | `readest/readest` (`#8223`, `#8104` resolved via my PRs; `#8230`, `#8122` closed with findings) |
+| **Open Pull Requests (Under Review)** | **4** | `readest/readest` (1), `typeorm/typeorm` (1), `taskforcesh/bullmq` (1), `langfuse/langfuse` (1) |
+| **Bug Reports & Performance Diagnostics** | **6** | `readest/readest` (`#8223`, `#8104` resolved via my PRs; `#9642`, `#9643` open; `#8230`, `#8122` closed with findings) |
 | **Archived / Superseded Patches** | **6** | `microsoft/PowerToys` (1), `Mintplex-Labs/anything-llm` (1), `readest/readest` (4) |
 
 **Core Technologies:** TypeScript, React, Next.js, Node.js, C#, SQL / Query Builders, Redis / BullMQ, Playwright, Vitest
@@ -37,6 +37,7 @@ A curated, factual log of my external open-source contributions—pull requests,
 
 | Repository | PR | Title | Scope & Verification | Stack | Details |
 | --- | --- | --- | --- | --- | --- |
+| [`readest/readest`](https://github.com/readest/readest) | [#9649](https://github.com/readest/readest/pull/9649) | `fix(library): prevent stale reader saves from clobbering library edits` | Fixes `#9642` (`+237/-4`); scopes `saveLibraryAfterReading` to read hashes with retry + field-clock preservation on reading saves (`96/96` files, `929/929` Vitest tests, all CI & CodeRabbit checks green) | TypeScript, React, Tauri | [Read breakdown](./open/readest-9649.md) |
 | [`typeorm/typeorm`](https://github.com/typeorm/typeorm) | [#13140](https://github.com/typeorm/typeorm/pull/13140) | `fix: support joined pagination on view entities without primary columns` | Fixes `#11690` in `SelectQueryBuilder` (`+936/-78`); unifies grouped view pagination, derived `SELECT DISTINCT` counts & collision-free fallback (`476` tests passing on `better-sqlite3` & `sqljs`) | TypeScript, SQL | [Read breakdown](./open/typeorm-13140.md) |
 | [`taskforcesh/bullmq`](https://github.com/taskforcesh/bullmq) | [#5256](https://github.com/taskforcesh/bullmq/pull/5256) | `fix(flow-producer): propagate child errors in add and map addBulk ids per entry` | Addresses `#5147` (`+328/-16`); tracks `FlowJobEntry` → `Job` via `WeakMap`, propagates child errors in `add()` (preserving `-7`), fixes `addBulk()` ID mapping + cross-SDK port audit (`7/7` unit tests) | TypeScript, Redis | [Read breakdown](./open/bullmq-5256.md) |
 | [`langfuse/langfuse`](https://github.com/langfuse/langfuse) | [#21671](https://github.com/langfuse/langfuse/pull/21671) | `fix(shared): require backslash before low surrogate in greedy unicode escapes` | Fixes `#21636` in shared `decode()` (`decodeUnicodeEscapesOnly` & `decodeUnicodeEscapesForJson`); prevents `\uD83DuDE00` → `😀` (`Cursor Bugbot` & `ai-review-gate` passed) | TypeScript | [Read breakdown](./open/langfuse-21671.md) |
@@ -47,6 +48,8 @@ A curated, factual log of my external open-source contributions—pull requests,
 
 | Repository | Issue | Title | Outcome | Details |
 | --- | --- | --- | --- | --- |
+| [`readest/readest`](https://github.com/readest/readest) | [#9642](https://github.com/readest/readest/issues/9642) | Stale Reader window flushes full library array via `saveLibraryBooks` and clobbers Library edits | **Open** — fix submitted in PR [#9649](https://github.com/readest/readest/pull/9649) (maintainer also opened [#9644](https://github.com/readest/readest/pull/9644)) | [Read notes](./issues/readest-issues.md#issue-9642) |
+| [`readest/readest`](https://github.com/readest/readest) | [#9643](https://github.com/readest/readest/issues/9643) | FR: Update reading progress / location to the last page when marking a book as Finished | **Open** — awaiting maintainer triage | [Read notes](./issues/readest-issues.md#issue-9643) |
 | [`readest/readest`](https://github.com/readest/readest) | [#8223](https://github.com/readest/readest/issues/8223) | Library loads full-resolution `cover.png` instead of cached thumbnails on startup | **Resolved & closed** via merged PR [#8224](https://github.com/readest/readest/pull/8224) | [Read notes](./issues/readest-issues.md#issue-8223) |
 | [`readest/readest`](https://github.com/readest/readest/issues/8104) | [#8104](https://github.com/readest/readest/issues/8104) | Returning to "All" via breadcrumb from a nested group jumps scroll position | **Resolved & closed** via merged PR [#8105](https://github.com/readest/readest/pull/8105) | [Read notes](./issues/readest-issues.md#issue-8104) |
 | [`readest/readest`](https://github.com/readest/readest) | [#8230](https://github.com/readest/readest/issues/8230) | Cover pop-in on fast scroll and scroll-back remounts in large libraries | Closed as not planned after maintainer benchmarked memory trade-offs across CEF & WebView2 | [Read notes](./issues/readest-issues.md#issue-8230) |
@@ -80,6 +83,7 @@ These pull requests represent substantial implementation and testing work that w
 │   ├── readest-8162.md
 │   └── readest-8105.md
 ├── open/
+│   ├── readest-9649.md
 │   ├── typeorm-13140.md
 │   ├── bullmq-5256.md
 │   └── langfuse-21671.md

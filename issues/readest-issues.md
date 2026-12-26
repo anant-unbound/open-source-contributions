@@ -4,6 +4,28 @@ Detailed root-cause bug reports, reproduction steps, and feature proposals filed
 
 ---
 
+## Issue #9642
+
+- **Issue:** [readest/readest#9642 — Stale Reader window flushes full library array via `saveLibraryBooks` and clobbers Library edits (e.g., Mark as Finished)](https://github.com/readest/readest/issues/9642)
+- **Status:** **Open** (Fix submitted in PR [#9649](../open/readest-9649.md); maintainer `@chrox` also opened [#9644](https://github.com/readest/readest/pull/9644))
+- **Filed:** December 26, 2026
+
+### Summary
+Traced a desktop multi-webview persistence bug where marking an unopened book as **Finished** in the Library window rolled back to its previous state (`null`, month-old `readingStatusUpdatedAt`) upon closing Readest, even with cloud book sync and file-sync backends disabled. Confirmed via file modification timestamps and source inspection that an open Reader window's `flushPendingLibrarySave()` flushed its stale full-library `useLibraryStore` array through `saveLibraryBooks()`, unconditionally overwriting newer on-disk rows per hash. Submitted fix and regression tests in PR [#9649](../open/readest-9649.md).
+
+---
+
+## Issue #9643
+
+- **Issue:** [readest/readest#9643 — FR: Update reading progress / location to the last page when marking a book as Finished](https://github.com/readest/readest/issues/9643)
+- **Status:** **Open** (Awaiting maintainer triage)
+- **Filed:** December 26, 2026
+
+### Summary
+Reported that `withReadingStatus` in `apps/readest-app/src/app/library/utils/libraryUtils.ts` updates `readingStatus: "finished"`, `readingStatusUpdatedAt`, and `updatedAt` without advancing `progress` (`[total, total]`) or `config.json` `location` CFI, causing books marked as Finished to reopen at page 1 or mid-book. Requested an option/behavior to update progress to 100% when marking a book finished.
+
+---
+
 ## Issue #8223
 
 - **Issue:** [readest/readest#8223 — Library loads full-resolution `cover.png` instead of cached thumbnails on startup](https://github.com/readest/readest/issues/8223)
