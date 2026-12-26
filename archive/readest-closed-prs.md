@@ -4,6 +4,16 @@ These pull requests were closed without merging because maintainers landed a dif
 
 ---
 
+## PR #9649
+
+- **Pull Request:** [#9649 — `fix(library): prevent stale reader saves from clobbering library edits`](https://github.com/readest/readest/pull/9649)
+- **Related Issue:** [#9642](https://github.com/readest/readest/issues/9642)
+- **Status:** **Closed (Superseded by [#9644](https://github.com/readest/readest/pull/9644))** (December 26, 2026) · **Diff:** `+237 / -4` across 4 files
+- **Summary:** Scoped `saveLibraryAfterReading` in `bookDataStore.ts` to submit only modified hashes (with `throwOnFailure: true` + failed-hash recovery/retry), skipped unrelated on-disk books during reading saves in `libraryService.ts`, and added `preserveFresherOnDiskFields()` scoped to `options.reading` so backup restorations still overwrite cover metadata (`96/96` files, `929/929` Vitest tests; all CI & CodeRabbit checks green).
+- **Reason Closed & Outcome:** Maintainer `@chrox` ran the same 10 cases against `#9649` and `#9644` and merged `#9644` (`f2c43c6fa9`), which also handled non-reading saves (library progress rollbacks and reader-window downloads). `@chrox` adopted two edge-case fixes from `#9649` that `#9644` had originally missed—backup restoration and unread books—and credited `anant-unbound` in commit `f2c43c6fa9`.
+
+---
+
 ## PR #8231
 
 - **Pull Request:** [#8231 — `perf(library): eager-load virtualized shelf covers and tune overscan`](https://github.com/readest/readest/pull/8231)

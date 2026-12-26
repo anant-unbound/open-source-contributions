@@ -7,22 +7,22 @@ Detailed root-cause bug reports, reproduction steps, and feature proposals filed
 ## Issue #9642
 
 - **Issue:** [readest/readest#9642 — Stale Reader window flushes full library array via `saveLibraryBooks` and clobbers Library edits (e.g., Mark as Finished)](https://github.com/readest/readest/issues/9642)
-- **Status:** **Open** (Fix submitted in PR [#9649](../open/readest-9649.md); maintainer `@chrox` also opened [#9644](https://github.com/readest/readest/pull/9644))
+- **Status:** **Closed (Fixed)** via merged PR [#9644](https://github.com/readest/readest/pull/9644) (`f2c43c6fa9`, December 26, 2026); follow-up fix PR [#9649](../archive/readest-closed-prs.md#pr-9649) superseded
 - **Filed:** December 26, 2026
 
 ### Summary
-Traced a desktop multi-webview persistence bug where marking an unopened book as **Finished** in the Library window rolled back to its previous state (`null`, month-old `readingStatusUpdatedAt`) upon closing Readest, even with cloud book sync and file-sync backends disabled. Confirmed via file modification timestamps and source inspection that an open Reader window's `flushPendingLibrarySave()` flushed its stale full-library `useLibraryStore` array through `saveLibraryBooks()`, unconditionally overwriting newer on-disk rows per hash. Submitted fix and regression tests in PR [#9649](../open/readest-9649.md).
+Traced a desktop multi-webview persistence bug where marking an unopened book as **Finished** in the Library window rolled back to its previous state (`null`, month-old `readingStatusUpdatedAt`) upon closing Readest, even with cloud book sync and file-sync backends disabled. Confirmed via file modification timestamps and source inspection that an open Reader window's `flushPendingLibrarySave()` flushed its stale full-library `useLibraryStore` array through `saveLibraryBooks()`, unconditionally overwriting newer on-disk rows per hash. Maintainer `@chrox` fixed the issue in PR [#9644](https://github.com/readest/readest/pull/9644), incorporating two edge-case fixes (backup restoration and unread books) from PR [#9649](../archive/readest-closed-prs.md#pr-9649) with explicit credit in commit `f2c43c6fa9`.
 
 ---
 
 ## Issue #9643
 
 - **Issue:** [readest/readest#9643 — FR: Update reading progress / location to the last page when marking a book as Finished](https://github.com/readest/readest/issues/9643)
-- **Status:** **Open** (Awaiting maintainer triage)
+- **Status:** **Open** (Triaged as Feature Request by `@chrox`, December 26, 2026)
 - **Filed:** December 26, 2026
 
 ### Summary
-Reported that `withReadingStatus` in `apps/readest-app/src/app/library/utils/libraryUtils.ts` updates `readingStatus: "finished"`, `readingStatusUpdatedAt`, and `updatedAt` without advancing `progress` (`[total, total]`) or `config.json` `location` CFI, causing books marked as Finished to reopen at page 1 or mid-book. Requested an option/behavior to update progress to 100% when marking a book finished.
+Reported that `withReadingStatus` in `apps/readest-app/src/app/library/utils/libraryUtils.ts` updates `readingStatus: "finished"`, `readingStatusUpdatedAt`, and `updatedAt` without advancing `progress` (`[total, total]`) or `config.json` `location` CFI, causing books marked as Finished to reopen at page 1 or mid-book. Maintainer `@chrox` noted it as a tracked feature request—including the configurable setting option for readers who want to keep their last place—while confirming status-only updates remain intentional for now.
 
 ---
 
