@@ -4,7 +4,7 @@
 - **Pull Request:** [#10211 — `fix(windows): avoid shadowing thumbnail handlers for non-Readest defaults (#10210)`](https://github.com/readest/readest/pull/10211)
 - **Fixes:** [#10210](https://github.com/readest/readest/issues/10210)
 - **Status:** **Open** (Submitted December 31, 2026) · `PR gate`, `CI gate`, and `CodeQL gate` passed; full CI running
-- **Diff Size:** `+590 / -63` across 5 files
+- **Diff Size:** `+594 / -63` across 5 files
 
 ---
 
@@ -16,7 +16,7 @@ Enabling **Use Readest for File Explorer thumbnails** on Windows wrote Readest's
 
 - Checked both `IThumbnailProvider` (`{e357fccd-...}`) and `IExtractImage` (`{BB2E617C-...}`) across `.<ext>`, `SystemFileAssociations\.<ext>`, and the active ProgID (`UserChoiceLatest\ProgId` → `UserChoice\ProgId` → `.<ext>` default) in `explorer_thumbnails.rs`, `installer-hooks.nsh`, and `com_provider.rs` (`register_server_impl`).
 - Claimed `.<ext>\ShellEx\{e357fccd-...}` only when no competing handler exists and the active ProgID resolves to Readest, cleaning up stale per-user Readest slots on ineligible extensions (with rollback on error in `explorer_thumbnails.rs`).
-- Registered `ShellEx\{e357fccd-...}` on `Readest.txt`, `Readest.md`, `Readest.pdf`, and `Readest.cbz` when opted in (and removed it on disable/uninstall) so **Open with → Always** enables thumbnails without touching other apps' defaults.
+- Registered `ShellEx\{e357fccd-...}` on `Readest.txt`, `Readest.pdf`, and `Readest.cbz` (skipping unsupported `Readest.md`, while still cleaning any stale slot) when opted in (and removed it on disable/uninstall) so **Open with → Always** enables thumbnails without touching other apps' defaults.
 - Resolved the active ProgID via `AssocQueryStringW(ASSOCSTR_PROGID)` in `com_provider.rs`, ordered `REGISTER_OPEN_WITH` before `REGISTER_EXT` in `installer-hooks.nsh` so restored defaults don't leave stale `HKCU` thumbnail slots on upgrade, and added isolated test cases in `explorer-thumbnails.nsi` and `file-associations.nsi`.
 
 ## Files Changed
