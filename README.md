@@ -14,7 +14,7 @@ A curated, factual log of my external open-source contributions—pull requests,
 | Category | Count | Repositories |
 | --- | ---: | --- |
 | **Merged Pull Requests** | **4** | `octokit/octokit.js` (1, released in `v5.0.6`), `readest/readest` (3) |
-| **Open Pull Requests (Under Review)** | **3** | `typeorm/typeorm` (1), `taskforcesh/bullmq` (1), `langfuse/langfuse` (1) |
+| **Open Pull Requests (Under Review)** | **4** | `readest/readest` (1), `typeorm/typeorm` (1), `taskforcesh/bullmq` (1), `langfuse/langfuse` (1) |
 | **Bug Reports & Performance Diagnostics** | **7** | `readest/readest` (`#8223`, `#8104`, `#9642` resolved; `#10210`, `#9643` open; `#8230`, `#8122` closed with findings) |
 | **Archived / Superseded Patches** | **7** | `microsoft/PowerToys` (1), `Mintplex-Labs/anything-llm` (1), `readest/readest` (5) |
 
@@ -37,6 +37,7 @@ A curated, factual log of my external open-source contributions—pull requests,
 
 | Repository | PR | Title | Scope & Verification | Stack | Details |
 | --- | --- | --- | --- | --- | --- |
+| [`readest/readest`](https://github.com/readest/readest) | [#10211](https://github.com/readest/readest/pull/10211) | `fix(windows): avoid shadowing thumbnail handlers for non-Readest defaults (#10210)` | Fixes `#10210` (`+540/-49`, `4` files); checks `IExtractImage` (`{BB2E617C-...}`), `SystemFileAssociations`, and active ProgID/`UserChoiceLatest` before claiming `.<ext>`, cleans stale slots with rollback, and registers `Readest.<ext>` ProgIDs (`8/8` `windows_thumbnail` + `13/13` `src-tauri` `windows::` tests, `PR gate` & `CI gate` passed) | Rust, NSIS, Windows Shell | [Read breakdown](./open/readest-10211.md) |
 | [`typeorm/typeorm`](https://github.com/typeorm/typeorm) | [#13140](https://github.com/typeorm/typeorm/pull/13140) | `fix: support joined pagination on view entities without primary columns` | Fixes `#11690` in `SelectQueryBuilder` (`+936/-78`); unifies grouped view pagination, derived `SELECT DISTINCT` counts & collision-free fallback (`476` tests passing on `better-sqlite3` & `sqljs`) | TypeScript, SQL | [Read breakdown](./open/typeorm-13140.md) |
 | [`taskforcesh/bullmq`](https://github.com/taskforcesh/bullmq) | [#5256](https://github.com/taskforcesh/bullmq/pull/5256) | `fix(flow-producer): propagate child errors in add and map addBulk ids per entry` | Addresses `#5147` (`+328/-16`); tracks `FlowJobEntry` → `Job` via `WeakMap`, propagates child errors in `add()` (preserving `-7`), fixes `addBulk()` ID mapping + cross-SDK port audit (`7/7` unit tests) | TypeScript, Redis | [Read breakdown](./open/bullmq-5256.md) |
 | [`langfuse/langfuse`](https://github.com/langfuse/langfuse) | [#21671](https://github.com/langfuse/langfuse/pull/21671) | `fix(shared): require backslash before low surrogate in greedy unicode escapes` | Fixes `#21636` in shared `decode()` (`decodeUnicodeEscapesOnly` & `decodeUnicodeEscapesForJson`); prevents `\uD83DuDE00` → `😀` (`Cursor Bugbot` & `ai-review-gate` passed) | TypeScript | [Read breakdown](./open/langfuse-21671.md) |
@@ -47,7 +48,7 @@ A curated, factual log of my external open-source contributions—pull requests,
 
 | Repository | Issue | Title | Outcome | Details |
 | --- | --- | --- | --- | --- |
-| [`readest/readest`](https://github.com/readest/readest) | [#10210](https://github.com/readest/readest/issues/10210) | `[Windows] Enabling Explorer thumbnails shadows IExtractImage/ProgID handlers and breaks .cbz/.cbr/.pdf thumbnails when Readest is not the default app` | **Open** — tested fix proposed, awaiting maintainer approval | [Read notes](./issues/readest-issues.md#issue-10210) |
+| [`readest/readest`](https://github.com/readest/readest) | [#10210](https://github.com/readest/readest/issues/10210) | `[Windows] Enabling Explorer thumbnails shadows IExtractImage/ProgID handlers and breaks .cbz/.cbr/.pdf thumbnails when Readest is not the default app` | **Open** — fix submitted in PR [#10211](https://github.com/readest/readest/pull/10211) | [Read notes](./issues/readest-issues.md#issue-10210) |
 | [`readest/readest`](https://github.com/readest/readest) | [#9642](https://github.com/readest/readest/issues/9642) | Stale Reader window flushes full library array via `saveLibraryBooks` and clobbers Library edits | **Closed (Fixed)** via merged PR [#9644](https://github.com/readest/readest/pull/9644) (`f2c43c6fa9`, crediting bug report & 2 edge cases from PR [#9649](https://github.com/readest/readest/pull/9649)) | [Read notes](./issues/readest-issues.md#issue-9642) |
 | [`readest/readest`](https://github.com/readest/readest) | [#9643](https://github.com/readest/readest/issues/9643) | FR: Update reading progress / location to the last page when marking a book as Finished | **Open** — noted as a feature request by `@chrox` | [Read notes](./issues/readest-issues.md#issue-9643) |
 | [`readest/readest`](https://github.com/readest/readest) | [#8223](https://github.com/readest/readest/issues/8223) | Library loads full-resolution `cover.png` instead of cached thumbnails on startup | **Resolved & closed** via merged PR [#8224](https://github.com/readest/readest/pull/8224) | [Read notes](./issues/readest-issues.md#issue-8223) |
@@ -84,6 +85,7 @@ These pull requests represent substantial implementation and testing work that w
 │   ├── readest-8162.md
 │   └── readest-8105.md
 ├── open/
+│   ├── readest-10211.md
 │   ├── typeorm-13140.md
 │   ├── bullmq-5256.md
 │   └── langfuse-21671.md

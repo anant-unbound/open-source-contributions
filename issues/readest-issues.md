@@ -7,11 +7,11 @@ Detailed root-cause bug reports, reproduction steps, and feature proposals filed
 ## Issue #10210
 
 - **Issue:** [readest/readest#10210 — [Windows] Enabling Explorer thumbnails shadows `IExtractImage`/ProgID handlers and breaks `.cbz`/`.cbr`/`.pdf` thumbnails when Readest is not the default app](https://github.com/readest/readest/issues/10210)
-- **Status:** **Open** (Tested fix proposed in [comment #8253654664](https://github.com/readest/readest/issues/10210#issuecomment-8253654664), awaiting maintainer approval)
+- **Status:** **Open** (Fix submitted in PR [#10211](../open/readest-10211.md))
 - **Filed:** December 31, 2026
 
 ### Summary
-Diagnosed why enabling **Use Readest for File Explorer thumbnails** on Windows broke `.cbz`/`.cbr` (e.g., CBX Shell via `IExtractImage`) and `.pdf` thumbnails (`IShellItemImageFactory::GetImage` returning `0x8004B200` / `WTS_E_FAILEDEXTRACTION`) when OpenComic, SumatraPDF, or Microsoft Edge was the default handler. `explorer_thumbnails.rs` and `installer-hooks.nsh` only checked `.<ext>\ShellEx\{e357fccd-...}` (`IThumbnailProvider`), missing `IExtractImage` (`{BB2E617C-...}`), `SystemFileAssociations`, active ProgID handlers (`UserChoiceLatest`/`UserChoice`), and whether Readest is actually the extension's default app (which `com_provider.rs` enforces before returning thumbnails). Prototyped and tested a fix locally (`windows_thumbnail` 8/8 unit + 1 ignored, `src-tauri` `windows::` 13/13 unit + Clippy, `makensis` compilation of both NSIS harnesses, and `file-associations.test.ts` 3/3) and proposed it on `#10210` prior to opening a PR.
+Diagnosed why enabling **Use Readest for File Explorer thumbnails** on Windows broke `.cbz`/`.cbr` (e.g., CBX Shell via `IExtractImage`) and `.pdf` thumbnails (`IShellItemImageFactory::GetImage` returning `0x8004B200` / `WTS_E_FAILEDEXTRACTION`) when OpenComic, SumatraPDF, or Microsoft Edge was the default handler. `explorer_thumbnails.rs` and `installer-hooks.nsh` only checked `.<ext>\ShellEx\{e357fccd-...}` (`IThumbnailProvider`), missing `IExtractImage` (`{BB2E617C-...}`), `SystemFileAssociations`, active ProgID handlers (`UserChoiceLatest`/`UserChoice`), and whether Readest is actually the extension's default app (which `com_provider.rs` enforces before returning thumbnails). Authored and verified the fix in PR [#10211](../open/readest-10211.md).
 
 ---
 
