@@ -15,7 +15,7 @@ A curated, factual log of my external open-source contributions—pull requests,
 | --- | ---: | --- |
 | **Merged Pull Requests** | **4** | `octokit/octokit.js` (1, released in `v5.0.6`), `readest/readest` (3) |
 | **Open Pull Requests (Under Review)** | **3** | `typeorm/typeorm` (1), `taskforcesh/bullmq` (1), `langfuse/langfuse` (1) |
-| **Bug Reports & Performance Diagnostics** | **6** | `readest/readest` (`#8223`, `#8104`, `#9642` resolved; `#9643` open; `#8230`, `#8122` closed with findings) |
+| **Bug Reports & Performance Diagnostics** | **7** | `readest/readest` (`#8223`, `#8104`, `#9642` resolved; `#10210`, `#9643` open; `#8230`, `#8122` closed with findings) |
 | **Archived / Superseded Patches** | **7** | `microsoft/PowerToys` (1), `Mintplex-Labs/anything-llm` (1), `readest/readest` (5) |
 
 **Core Technologies:** TypeScript, React, Next.js, Node.js, C#, SQL / Query Builders, Redis / BullMQ, Playwright, Vitest
@@ -47,6 +47,7 @@ A curated, factual log of my external open-source contributions—pull requests,
 
 | Repository | Issue | Title | Outcome | Details |
 | --- | --- | --- | --- | --- |
+| [`readest/readest`](https://github.com/readest/readest) | [#10210](https://github.com/readest/readest/issues/10210) | `[Windows] Enabling Explorer thumbnails shadows IExtractImage/ProgID handlers and breaks .cbz/.cbr/.pdf thumbnails when Readest is not the default app` | **Open** — tested fix proposed, awaiting maintainer approval | [Read notes](./issues/readest-issues.md#issue-10210) |
 | [`readest/readest`](https://github.com/readest/readest) | [#9642](https://github.com/readest/readest/issues/9642) | Stale Reader window flushes full library array via `saveLibraryBooks` and clobbers Library edits | **Closed (Fixed)** via merged PR [#9644](https://github.com/readest/readest/pull/9644) (`f2c43c6fa9`, crediting bug report & 2 edge cases from PR [#9649](https://github.com/readest/readest/pull/9649)) | [Read notes](./issues/readest-issues.md#issue-9642) |
 | [`readest/readest`](https://github.com/readest/readest) | [#9643](https://github.com/readest/readest/issues/9643) | FR: Update reading progress / location to the last page when marking a book as Finished | **Open** — noted as a feature request by `@chrox` | [Read notes](./issues/readest-issues.md#issue-9643) |
 | [`readest/readest`](https://github.com/readest/readest) | [#8223](https://github.com/readest/readest/issues/8223) | Library loads full-resolution `cover.png` instead of cached thumbnails on startup | **Resolved & closed** via merged PR [#8224](https://github.com/readest/readest/pull/8224) | [Read notes](./issues/readest-issues.md#issue-8223) |
