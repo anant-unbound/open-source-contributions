@@ -3,7 +3,7 @@
 - **Repository:** [taskforcesh/bullmq](https://github.com/taskforcesh/bullmq)
 - **Pull Request:** [#5256 — `fix(flow-producer): propagate child errors in add and map addBulk ids per entry`](https://github.com/taskforcesh/bullmq/pull/5256)
 - **Addresses:** [#5147](https://github.com/taskforcesh/bullmq/issues/5147) (partially)
-- **Status:** **Open** (Submitted November 30, 2026; rebased & updated December 16, 2026)
+- **Status:** **Open** (Submitted November 30, 2026; rebased onto `master` December 31, 2026 — awaiting CI approval)
 - **Diff Size:** `+328 / -16` across 2 files
 
 ---

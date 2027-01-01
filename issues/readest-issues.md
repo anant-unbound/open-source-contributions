@@ -7,11 +7,11 @@ Detailed root-cause bug reports, reproduction steps, and feature proposals filed
 ## Issue #10210
 
 - **Issue:** [readest/readest#10210 — [Windows] Enabling Explorer thumbnails shadows `IExtractImage`/ProgID handlers and breaks `.cbz`/`.cbr`/`.pdf` thumbnails when Readest is not the default app](https://github.com/readest/readest/issues/10210)
-- **Status:** **Open** (Fix submitted in PR [#10211](../open/readest-10211.md))
+- **Status:** **Closed (Fixed)** via merged PR [#10211](../merged/readest-10211.md) (December 31, 2026)
 - **Filed:** December 31, 2026
 
 ### Summary
-Diagnosed why enabling **Use Readest for File Explorer thumbnails** on Windows broke `.cbz`/`.cbr` (e.g., CBX Shell via `IExtractImage`) and `.pdf` thumbnails (`IShellItemImageFactory::GetImage` returning `0x8004B200` / `WTS_E_FAILEDEXTRACTION`) when OpenComic, SumatraPDF, or Microsoft Edge was the default handler. `explorer_thumbnails.rs` and `installer-hooks.nsh` only checked `.<ext>\ShellEx\{e357fccd-...}` (`IThumbnailProvider`), missing `IExtractImage` (`{BB2E617C-...}`), `SystemFileAssociations`, active ProgID handlers (`UserChoiceLatest`/`UserChoice`), and whether Readest is actually the extension's default app (which `com_provider.rs` enforces before returning thumbnails). Authored and verified the fix in PR [#10211](../open/readest-10211.md).
+Diagnosed why enabling **Use Readest for File Explorer thumbnails** on Windows broke `.cbz`/`.cbr` (e.g., CBX Shell via `IExtractImage`) and `.pdf` thumbnails (`IShellItemImageFactory::GetImage` returning `0x8004B200` / `WTS_E_FAILEDEXTRACTION`) when OpenComic, SumatraPDF, or Microsoft Edge was the default handler. `explorer_thumbnails.rs` and `installer-hooks.nsh` only checked `.<ext>\ShellEx\{e357fccd-...}` (`IThumbnailProvider`), missing `IExtractImage` (`{BB2E617C-...}`), `SystemFileAssociations`, active ProgID handlers (`UserChoiceLatest`/`UserChoice`), and whether Readest is actually the extension's default app (which `com_provider.rs` enforces before returning thumbnails). Authored the initial fix in PR [#10211](../merged/readest-10211.md), which merged after `@chrox` refined registration to target `Readest.<ext>` classes exclusively.
 
 ---
 
@@ -29,11 +29,11 @@ Traced a desktop multi-webview persistence bug where marking an unopened book as
 ## Issue #9643
 
 - **Issue:** [readest/readest#9643 — FR: Update reading progress / location to the last page when marking a book as Finished](https://github.com/readest/readest/issues/9643)
-- **Status:** **Open** (Triaged as Feature Request by `@chrox`, December 26, 2026)
+- **Status:** **Closed (Completed / By Design)** (December 29, 2026)
 - **Filed:** December 26, 2026
 
 ### Summary
-Reported that `withReadingStatus` in `apps/readest-app/src/app/library/utils/libraryUtils.ts` updates `readingStatus: "finished"`, `readingStatusUpdatedAt`, and `updatedAt` without advancing `progress` (`[total, total]`) or `config.json` `location` CFI, causing books marked as Finished to reopen at page 1 or mid-book. Maintainer `@chrox` noted it as a tracked feature request—including the configurable setting option for readers who want to keep their last place—while confirming status-only updates remain intentional for now.
+Reported that `withReadingStatus` in `apps/readest-app/src/app/library/utils/libraryUtils.ts` updates `readingStatus: "finished"`, `readingStatusUpdatedAt`, and `updatedAt` without advancing `progress` (`[total, total]`) or `config.json` `location` CFI, causing books marked as Finished to reopen at page 1 or mid-book. Maintainer `@chrox` added a dedicated Finish page (`#9946`) one turn past the last page while intentionally keeping reading position separate from finished status so readers who mark a book finished early or revisit earlier chapters do not lose their place.
 
 ---
 

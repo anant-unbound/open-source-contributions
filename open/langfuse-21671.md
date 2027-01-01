@@ -3,7 +3,7 @@
 - **Repository:** [langfuse/langfuse](https://github.com/langfuse/langfuse)
 - **Pull Request:** [#21671 — `fix(shared): require backslash before low surrogate in greedy unicode escapes`](https://github.com/langfuse/langfuse/pull/21671)
 - **Fixes:** [#21636](https://github.com/langfuse/langfuse/issues/21636)
-- **Status:** **Open** (Submitted December 7, 2026; rebased onto `main` December 16, 2026) · Passed automated AI review gate (`Cursor Bugbot` & `ai-review-gate`)
+- **Status:** **Open** (Submitted December 7, 2026; rebased onto `main` January 1, 2027 — `mergeable: true`, `Cursor Bugbot` & `ai-review-gate` running on rebased head)
 - **Diff Size:** `+22 / -1` across 2 files
 
 ---
@@ -20,8 +20,8 @@ In `decode()` (`packages/shared/src/utils/unicode.ts`, shared by `decodeUnicodeE
 ## Files Changed
 
 - `packages/shared/src/utils/unicode.ts`
-- `web/src/utils/unicode.clienttest.ts`
+- `web/src/utils/unicode.unit.test.ts` (renamed from `unicode.clienttest.ts` on `main`)
 
 ## Verification
 
-- `vitest` on `web/src/utils/unicode.clienttest.ts` (`16/16` passing) and `packages/shared/src/utils/stringify.test.ts` (`11/11` passing), `oxfmt --check`, `CLA gate`, `Cursor Bugbot`, and `ai-review-gate` passing.
+- `vitest` on `web/src/utils/unicode.unit.test.ts` (`16/16` passing) and `packages/shared/src/utils/stringify.unit.test.ts` (`11/11` passing), `oxfmt --check`, `oxlint --max-warnings 0`, and `license/cla` passing (`Cursor Bugbot` & `ai-review-gate` passed on prior head and re-queued on rebased head).
